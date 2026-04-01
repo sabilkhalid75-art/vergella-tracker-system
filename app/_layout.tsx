@@ -88,6 +88,9 @@ export default function RootLayout() {
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="oauth/callback" />
+            <Stack.Screen name="nuova-registrazione" />
+            <Stack.Screen name="dettaglio" />
+            <Stack.Screen name="etichetta" />
           </Stack>
           <StatusBar style="auto" />
         </QueryClientProvider>
