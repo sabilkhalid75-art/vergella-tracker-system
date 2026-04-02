@@ -206,6 +206,7 @@ export default function NuovaRegistrazioneScreen() {
 
   const [idLotto, setIdLotto] = useState("");
   const [dataConsegna, setDataConsegna] = useState(new Date().toISOString().split("T")[0]);
+  const [cliente, setCliente] = useState(""); // NUOVO
   const [fornitore, setFornitore] = useState("");
   const [tipoVergella, setTipoVergella] = useState("");
   const [diametro, setDiametro] = useState("");
@@ -218,6 +219,10 @@ export default function NuovaRegistrazioneScreen() {
   const [durezza, setDurezza] = useState("");
   const [numeroCertificato, setNumeroCertificato] = useState("");
   const [colata, setColata] = useState("");
+  const [tempra, setTempra] = useState(""); // NUOVO
+  const [iacs, setIacs] = useState(""); // NUOVO
+  const [resistivita, setResistivita] = useState(""); // NUOVO
+  const [caricoMeccanico, setCaricoMeccanico] = useState(""); // NUOVO
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -230,7 +235,13 @@ export default function NuovaRegistrazioneScreen() {
   const handleSave = async () => {
     if (!idLotto.trim()) { Alert.alert("Errore", "ID Lotto obbligatorio"); return; }
     if (!dataConsegna) { Alert.alert("Errore", "Data consegna obbligatoria"); return; }
+    if (!cliente.trim()) { Alert.alert("Errore", "Cliente obbligatorio"); return; }
     if (!tipoVergella) { Alert.alert("Errore", "Tipo vergella obbligatorio"); return; }
+    if (!colata.trim()) { Alert.alert("Errore", "Colata obbligatoria"); return; }
+    if (!tempra.trim()) { Alert.alert("Errore", "Tempra obbligatoria"); return; }
+    if (!iacs.trim()) { Alert.alert("Errore", "IACS obbligatorio"); return; }
+    if (!resistivita.trim()) { Alert.alert("Errore", "Resistività obbligatoria"); return; }
+    if (!caricoMeccanico.trim()) { Alert.alert("Errore", "Carico meccanico obbligatorio"); return; }
 
     setSaving(true);
     try {
@@ -238,6 +249,7 @@ export default function NuovaRegistrazioneScreen() {
         id: Date.now().toString(),
         idLotto: idLotto.trim(),
         dataConsegna,
+        cliente: cliente.trim(),
         fornitore: fornitore.trim(),
         tipoVergella,
         diametro: diametro.trim(),
@@ -250,6 +262,10 @@ export default function NuovaRegistrazioneScreen() {
         durezza: durezza.trim(),
         numeroCertificato: numeroCertificato.trim(),
         colata: colata.trim(),
+        tempra: tempra.trim(),
+        iacs: iacs.trim(),
+        resistivita: resistivita.trim(),
+        caricoMeccanico: caricoMeccanico.trim(),
         note: note.trim(),
         createdAt: new Date().toISOString(),
       };
@@ -277,10 +293,11 @@ export default function NuovaRegistrazioneScreen() {
         <FormSection title="DATI GENERALI">
           <FormField label="ID Lotto" value={idLotto} onChangeText={setIdLotto} required placeholder="es. VRG-26-0001" />
           <DateField label="Data Consegna" value={dataConsegna} onChange={setDataConsegna} />
+          <FormField label="Cliente" value={cliente} onChangeText={setCliente} required placeholder="Nome cliente" />
           <FormField label="Fornitore" value={fornitore} onChangeText={setFornitore} placeholder="Nome fornitore" />
           <TipoSelector value={tipoVergella} onChange={setTipoVergella} />
           <FormField label="Diametro" value={diametro} onChangeText={setDiametro} keyboardType="decimal-pad" suffix="mm" placeholder="es. 9.5" />
-          <FormField label="N° Colli / Marassoni" value={numeroColli} onChangeText={setNumeroColli} keyboardType="numeric" placeholder="es. 4" />
+          <FormField label="N° Colli / Matassoni" value={numeroColli} onChangeText={setNumeroColli} keyboardType="numeric" placeholder="es. 4" />
         </FormSection>
 
         <FormSection title="DATI PESO">
@@ -295,9 +312,13 @@ export default function NuovaRegistrazioneScreen() {
           <FormField label="Durezza" value={durezza} onChangeText={setDurezza} keyboardType="decimal-pad" suffix="HB" placeholder="es. 60" />
         </FormSection>
 
-        <FormSection title="TRACCIABILITÀ">
+        <FormSection title="TRACCIABILITÀ E PROPRIETÀ">
           <FormField label="N° Certificato" value={numeroCertificato} onChangeText={setNumeroCertificato} placeholder="es. CERT-2026-001" />
-          <FormField label="Colata / Heat Number" value={colata} onChangeText={setColata} placeholder="es. A123456" />
+          <FormField label="Colata / Heat Number" value={colata} onChangeText={setColata} required placeholder="es. A123456" />
+          <FormField label="Tempra" value={tempra} onChangeText={setTempra} required placeholder="es. H12" />
+          <FormField label="IACS (%)" value={iacs} onChangeText={setIacs} required keyboardType="decimal-pad" placeholder="es. 58.5" />
+          <FormField label="Resistività (Ω·mm²/m)" value={resistivita} onChangeText={setResistivita} required keyboardType="decimal-pad" placeholder="es. 0.0295" />
+          <FormField label="Carico Meccanico (MPa)" value={caricoMeccanico} onChangeText={setCaricoMeccanico} required keyboardType="decimal-pad" placeholder="es. 185" />
         </FormSection>
 
         <FormSection title="NOTE">

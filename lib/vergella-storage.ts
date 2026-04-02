@@ -14,6 +14,7 @@ export interface VirgellaRecord {
   id: string;
   idLotto: string;
   dataConsegna: string; // ISO date string
+  cliente: string; // NUOVO - Nome cliente (obbligatorio)
   fornitore: string;
   tipoVergella: TipoVergella | string;
   diametro: string; // mm
@@ -25,7 +26,11 @@ export interface VirgellaRecord {
   caricoSnervamento: string; // MPa
   durezza: string; // HB
   numeroCertificato: string;
-  colata: string; // Heat Number
+  colata: string; // Heat Number (obbligatorio)
+  tempra: string; // NUOVO - H11, H12, H13, etc. (obbligatorio)
+  iacs: string; // NUOVO - Percentuale conduttività (obbligatorio)
+  resistivita: string; // NUOVO - Ω·mm²/m (obbligatorio)
+  caricoMeccanico: string; // NUOVO - MPa (obbligatorio)
   note: string;
   createdAt: string; // ISO timestamp
 }

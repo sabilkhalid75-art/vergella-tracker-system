@@ -347,7 +347,7 @@ export default function EtichettaScreen() {
 
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={[styles.hint, { color: colors.muted }]}>
-          Anteprima etichetta da stampare e applicare sul marassone
+          Anteprima etichetta da stampare e applicare sul matassone
         </Text>
 
         {/* Preview etichetta */}

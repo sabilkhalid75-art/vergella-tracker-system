@@ -120,10 +120,11 @@ export default function DettaglioScreen() {
         <Section title="DATI GENERALI">
           <DataRow label="ID Lotto" value={record.idLotto} />
           <DataRow label="Data Consegna" value={dataConsegna} />
+          <DataRow label="Cliente" value={record.cliente} />
           <DataRow label="Fornitore" value={record.fornitore} />
           <DataRow label="Tipo Vergella" value={record.tipoVergella} />
           <DataRow label="Diametro" value={record.diametro} suffix="mm" />
-          <DataRow label="N° Colli / Marassoni" value={record.numeroColli} />
+          <DataRow label="N° Colli / Matassoni" value={record.numeroColli} />
         </Section>
 
         <Section title="DATI PESO">
@@ -138,9 +139,13 @@ export default function DettaglioScreen() {
           <DataRow label="Durezza" value={record.durezza} suffix="HB" />
         </Section>
 
-        <Section title="TRACCIABILITÀ">
+        <Section title="TRACCIABILITÀ E PROPRIETÀ">
           <DataRow label="N° Certificato" value={record.numeroCertificato} />
           <DataRow label="Colata / Heat Number" value={record.colata} />
+          <DataRow label="Tempra" value={record.tempra} />
+          <DataRow label="IACS" value={record.iacs} suffix="%" />
+          <DataRow label="Resistività" value={record.resistivita} suffix="Ω·mm²/m" />
+          <DataRow label="Carico Meccanico" value={record.caricoMeccanico} suffix="MPa" />
         </Section>
 
         {record.note ? (
